@@ -34,10 +34,16 @@
     },
     "plugins": [
       [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera for barcode scanning."
+        }
+      ],
+      [
         "expo-image-picker",
         {
-          "photosPermission": "The app needs access to your photos to analyze product images.",
-          "cameraPermission": "The app needs access to your camera to capture product images."
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to analyze product images.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to capture product images."
         }
       ]
     ]

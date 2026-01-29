@@ -4,170 +4,191 @@ import {
   Text,
   StyleSheet,
   ScrollView,
-  Image,
   TouchableOpacity,
+  Alert,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import RatingCard from '../components/RatingCard';
-import AlternativeCard from '../components/AlternativeCard';
-import DishCard from '../components/DishCard';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { colors, spacing, borderRadius, fontSize, shadowStyles } from '../styles/colors';
+import ProductCard from '../components/ProductCard';
+import RecommendationCard from '../components/RecommendationCard';
 import LoadingOverlay from '../components/LoadingOverlay';
-import { fetchAlternatives, fetchDishSuggestions } from '../services/productService';
-import { colors, spacing, borderRadius, fontSize } from '../styles/colors';
+import { analyzeFoodByBarcode } from '../services/barcodeService';
+import { getRecommendations } from '../services/recommendationService';
+
+const Tab = createBottomTabNavigator();
+
+const ResultsTab = ({ product }) => {
+  return (
+    <ScrollView
+      style={styles.tabContent}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={styles.scrollContent}
+    >
+      <ProductCard product={product} />
+
+      <View style={styles.infoCard}>
+        <View style={styles.infoHeader}>
+          <Ionicons name="information-circle" size={24} color={colors.primary} />
+          <Text style={styles.infoTitle}>Product Information</Text>
+        </View>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>Category:</Text>
+          <Text style={styles.infoValue}>{product.category}</Text>
+        </View>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>Manufacturer:</Text>
+          <Text style={styles.infoValue}>{product.manufacturer}</Text>
+        </View>
+        <View style={styles.infoRow}>
+          <Text style={styles.infoLabel}>Barcode:</Text>
+          <Text style={styles.infoValue}>{product.barcode}</Text>
+        </View>
+      </View>
+    </ScrollView>
+  );
+};
+
+const RecommendationsTab = ({ recommendations, loading, priceFilter, onPriceFilter }) => {
+  return (
+    <View style={styles.tabContent}>
+      <ScrollView
+        style={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <View style={styles.filterContainer}>
+          <Text style={styles.filterTitle}>Filter by Price:</Text>
+          <View style={styles.filterButtons}>
+            <TouchableOpacity
+              style={[
+                styles.filterButton,
+                priceFilter === null && styles.filterButtonActive,
+              ]}
+              onPress={() => onPriceFilter(null)}
+            >
+              <Text
+                style={[
+                  styles.filterButtonText,
+                  priceFilter === null && styles.filterButtonTextActive,
+                ]}
+              >
+                All
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.filterButton,
+                priceFilter === 100 && styles.filterButtonActive,
+              ]}
+              onPress={() => onPriceFilter(100)}
+            >
+              <Text
+                style={[
+                  styles.filterButtonText,
+                  priceFilter === 100 && styles.filterButtonTextActive,
+                ]}
+              >
+                ₹100
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[
+                styles.filterButton,
+                priceFilter === 200 && styles.filterButtonActive,
+              ]}
+              onPress={() => onPriceFilter(200)}
+            >
+              <Text
+                style={[
+                  styles.filterButtonText,
+                  priceFilter === 200 && styles.filterButtonTextActive,
+                ]}
+              >
+                ₹200
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <LoadingOverlay visible={loading} message="Loading recommendations..." />
+
+        {recommendations.length === 0 && !loading ? (
+          <View style={styles.emptyContainer}>
+            <Ionicons name="restaurant-outline" size={64} color={colors.textLight} />
+            <Text style={styles.emptyText}>No recommendations found</Text>
+            <Text style={styles.emptySubtext}>Try adjusting the price filter</Text>
+          </View>
+        ) : (
+          recommendations.map((rec) => (
+            <RecommendationCard key={rec.id} recommendation={rec} />
+          ))
+        )}
+      </ScrollView>
+    </View>
+  );
+};
 
 const ResultsScreen = ({ route, navigation }) => {
-  const { productData, imageUri } = route.params;
-  const [alternatives, setAlternatives] = useState([]);
-  const [dishes, setDishes] = useState({ zomato: [], swiggy: [] });
+  const { barcode } = route.params;
+  const [product, setProduct] = useState(null);
+  const [recommendations, setRecommendations] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('ratings');
+  const [priceFilter, setPriceFilter] = useState(null);
+  const [recommendationsLoading, setRecommendationsLoading] = useState(false);
 
   useEffect(() => {
-    loadData();
-  }, []);
+    loadProductData();
+    loadRecommendations();
+  }, [barcode]);
 
-  const loadData = async () => {
+  useEffect(() => {
+    if (product) {
+      loadRecommendations();
+    }
+  }, [priceFilter]);
+
+  const loadProductData = async () => {
     try {
-      const [altData, dishData] = await Promise.all([
-        fetchAlternatives(productData.key),
-        fetchDishSuggestions(productData.key),
-      ]);
-      
-      setAlternatives(altData);
-      setDishes(dishData);
-      setLoading(false);
+      setLoading(true);
+      const response = await analyzeFoodByBarcode(barcode);
+
+      if (response.success) {
+        setProduct(response.data);
+      } else {
+        Alert.alert('Not Found', response.message || 'Product not found');
+        navigation.goBack();
+      }
     } catch (error) {
-      console.error('Error loading data:', error);
+      Alert.alert('Error', error.message);
+      navigation.goBack();
+    } finally {
       setLoading(false);
     }
   };
 
-  const renderRatingsTab = () => (
-    <View style={styles.tabContent}>
-      <View style={styles.nutritionCard}>
-        <Text style={styles.cardTitle}>Nutritional Information</Text>
-        <View style={styles.nutritionGrid}>
-          {Object.entries(productData.nutritionInfo).map(([key, value]) => (
-            <View key={key} style={styles.nutritionItem}>
-              <Text style={styles.nutritionLabel}>
-                {key.charAt(0).toUpperCase() + key.slice(1)}
-              </Text>
-              <Text style={styles.nutritionValue}>{value}</Text>
-            </View>
-          ))}
-        </View>
-      </View>
+  const loadRecommendations = async () => {
+    try {
+      setRecommendationsLoading(true);
+      const response = await getRecommendations(priceFilter);
 
-      <View style={styles.ratingsContainer}>
-        <RatingCard
-          title="Health Score"
-          score={productData.healthScore}
-          maxScore={10}
-          icon="fitness"
-          gradient={colors.gradient3}
-        />
-        <RatingCard
-          title="Popularity Score"
-          score={productData.popularityScore}
-          maxScore={10}
-          icon="trending-up"
-          gradient={colors.gradient2}
-        />
-        <RatingCard
-          title="Overall Rating"
-          score={productData.overallRating}
-          maxScore={10}
-          icon="star"
-          gradient={colors.gradient1}
-        />
-      </View>
+      if (response.success) {
+        setRecommendations(response.data);
+      }
+    } catch (error) {
+      console.error('Error loading recommendations:', error);
+    } finally {
+      setRecommendationsLoading(false);
+    }
+  };
 
-      <View style={styles.prosConsContainer}>
-        <View style={styles.prosCard}>
-          <View style={styles.prosConsHeader}>
-            <Ionicons name="checkmark-circle" size={24} color={colors.success} />
-            <Text style={styles.prosConsTitle}>Pros</Text>
-          </View>
-          {productData.pros.map((pro, index) => (
-            <View key={index} style={styles.listItem}>
-              <Ionicons name="checkmark" size={16} color={colors.success} />
-              <Text style={styles.listItemText}>{pro}</Text>
-            </View>
-          ))}
-        </View>
-
-        <View style={styles.consCard}>
-          <View style={styles.prosConsHeader}>
-            <Ionicons name="close-circle" size={24} color={colors.danger} />
-            <Text style={styles.prosConsTitle}>Cons</Text>
-          </View>
-          {productData.cons.map((con, index) => (
-            <View key={index} style={styles.listItem}>
-              <Ionicons name="close" size={16} color={colors.danger} />
-              <Text style={styles.listItemText}>{con}</Text>
-            </View>
-          ))}
-        </View>
-      </View>
-    </View>
-  );
-
-  const renderAlternativesTab = () => (
-    <View style={styles.tabContent}>
-      <View style={styles.sectionHeader}>
-        <Ionicons name="leaf" size={28} color={colors.success} />
-        <Text style={styles.sectionTitle}>Healthier Alternatives</Text>
-      </View>
-      <Text style={styles.sectionDescription}>
-        Consider these better options for your health
-      </Text>
-      {alternatives.map((alt, index) => (
-        <AlternativeCard key={index} alternative={alt} />
-      ))}
-    </View>
-  );
-
-  const renderDishesTab = () => (
-    <View style={styles.tabContent}>
-      <View style={styles.sectionHeader}>
-        <Ionicons name="restaurant" size={28} color={colors.accent} />
-        <Text style={styles.sectionTitle}>Food Pairings</Text>
-      </View>
-      <Text style={styles.sectionDescription}>
-        Dishes that complement your product
-      </Text>
-
-      <View style={styles.dishSection}>
-        <View style={styles.dishSectionHeader}>
-          <Text style={styles.dishSectionTitle}>From Zomato</Text>
-          <View style={[styles.platformBadge, { backgroundColor: '#E23744' }]}>
-            <Text style={styles.platformBadgeText}>{dishes.zomato.length} dishes</Text>
-          </View>
-        </View>
-        {dishes.zomato.map((dish, index) => (
-          <DishCard key={`zomato-${index}`} dish={dish} platform="zomato" />
-        ))}
-      </View>
-
-      <View style={styles.dishSection}>
-        <View style={styles.dishSectionHeader}>
-          <Text style={styles.dishSectionTitle}>From Swiggy</Text>
-          <View style={[styles.platformBadge, { backgroundColor: '#FC8019' }]}>
-            <Text style={styles.platformBadgeText}>{dishes.swiggy.length} dishes</Text>
-          </View>
-        </View>
-        {dishes.swiggy.map((dish, index) => (
-          <DishCard key={`swiggy-${index}`} dish={dish} platform="swiggy" />
-        ))}
-      </View>
-    </View>
-  );
+  if (loading || !product) {
+    return <LoadingOverlay visible={true} message="Analyzing product..." />;
+  }
 
   return (
     <View style={styles.container}>
-      <LoadingOverlay visible={loading} message="Loading recommendations..." />
-      
       <LinearGradient
         colors={colors.gradient1}
         style={styles.header}
@@ -180,84 +201,48 @@ const ResultsScreen = ({ route, navigation }) => {
         >
           <Ionicons name="arrow-back" size={24} color={colors.surface} />
         </TouchableOpacity>
-
-        <View style={styles.productHeader}>
-          <Image source={{ uri: imageUri }} style={styles.productImage} />
-          <View style={styles.productInfo}>
-            <Text style={styles.productName}>{productData.name}</Text>
-            <Text style={styles.productCategory}>{productData.category}</Text>
-          </View>
-        </View>
+        <Text style={styles.headerTitle}>Analysis Results</Text>
       </LinearGradient>
 
-      <View style={styles.tabBar}>
-        <TouchableOpacity
-          style={[styles.tab, activeTab === 'ratings' && styles.activeTab]}
-          onPress={() => setActiveTab('ratings')}
-        >
-          <Ionicons
-            name="analytics"
-            size={20}
-            color={activeTab === 'ratings' ? colors.primary : colors.textLight}
-          />
-          <Text
-            style={[
-              styles.tabText,
-              activeTab === 'ratings' && styles.activeTabText,
-            ]}
-          >
-            Ratings
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.tab, activeTab === 'alternatives' && styles.activeTab]}
-          onPress={() => setActiveTab('alternatives')}
-        >
-          <Ionicons
-            name="leaf"
-            size={20}
-            color={activeTab === 'alternatives' ? colors.primary : colors.textLight}
-          />
-          <Text
-            style={[
-              styles.tabText,
-              activeTab === 'alternatives' && styles.activeTabText,
-            ]}
-          >
-            Alternatives
-          </Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.tab, activeTab === 'dishes' && styles.activeTab]}
-          onPress={() => setActiveTab('dishes')}
-        >
-          <Ionicons
-            name="restaurant"
-            size={20}
-            color={activeTab === 'dishes' ? colors.primary : colors.textLight}
-          />
-          <Text
-            style={[
-              styles.tabText,
-              activeTab === 'dishes' && styles.activeTabText,
-            ]}
-          >
-            Dishes
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      <ScrollView
-        style={styles.content}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
+      <Tab.Navigator
+        screenOptions={{
+          headerShown: false,
+          tabBarStyle: styles.tabBar,
+          tabBarActiveTintColor: colors.primary,
+          tabBarInactiveTintColor: colors.textLight,
+          tabBarLabelStyle: styles.tabLabel,
+        }}
       >
-        {activeTab === 'ratings' && renderRatingsTab()}
-        {activeTab === 'alternatives' && renderAlternativesTab()}
-        {activeTab === 'dishes' && renderDishesTab()}
-      </ScrollView>
+        <Tab.Screen
+          name="Results"
+          options={{
+            tabBarLabel: 'Results',
+            tabBarIcon: ({ color }) => (
+              <Ionicons name="analytics" size={24} color={color} />
+            ),
+          }}
+        >
+          {() => <ResultsTab product={product} />}
+        </Tab.Screen>
+        <Tab.Screen
+          name="Recommendations"
+          options={{
+            tabBarLabel: 'Recommendations',
+            tabBarIcon: ({ color }) => (
+              <Ionicons name="restaurant" size={24} color={color} />
+            ),
+          }}
+        >
+          {() => (
+            <RecommendationsTab
+              recommendations={recommendations}
+              loading={recommendationsLoading}
+              priceFilter={priceFilter}
+              onPriceFilter={setPriceFilter}
+            />
+          )}
+        </Tab.Screen>
+      </Tab.Navigator>
     </View>
   );
 };
@@ -279,210 +264,120 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: spacing.md,
+    marginBottom: spacing.sm,
   },
-  productHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  productImage: {
-    width: 80,
-    height: 80,
-    borderRadius: borderRadius.md,
-    backgroundColor: colors.surface,
-    borderWidth: 3,
-    borderColor: colors.surface,
-  },
-  productInfo: {
-    flex: 1,
-    marginLeft: spacing.md,
-  },
-  productName: {
-    fontSize: fontSize.xl,
+  headerTitle: {
+    fontSize: fontSize.xxl,
     fontWeight: 'bold',
     color: colors.surface,
-    marginBottom: spacing.xs,
-  },
-  productCategory: {
-    fontSize: fontSize.md,
-    color: colors.surface,
-    opacity: 0.9,
+    marginLeft: spacing.sm,
   },
   tabBar: {
-    flexDirection: 'row',
     backgroundColor: colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
-    elevation: 2,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    height: 60,
+    paddingBottom: spacing.xs,
   },
-  tab: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: spacing.md,
-    borderBottomWidth: 3,
-    borderBottomColor: 'transparent',
-  },
-  activeTab: {
-    borderBottomColor: colors.primary,
-  },
-  tabText: {
+  tabLabel: {
     fontSize: fontSize.sm,
-    color: colors.textLight,
-    marginLeft: spacing.xs,
     fontWeight: '600',
   },
-  activeTabText: {
-    color: colors.primary,
-  },
-  content: {
+  tabContent: {
     flex: 1,
+    backgroundColor: colors.background,
   },
   scrollContent: {
     padding: spacing.lg,
   },
-  tabContent: {
-    paddingBottom: spacing.xl,
-  },
-  nutritionCard: {
+  infoCard: {
     backgroundColor: colors.surface,
-    padding: spacing.lg,
     borderRadius: borderRadius.lg,
-    marginBottom: spacing.lg,
-    elevation: 3,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
+    padding: spacing.lg,
+    marginTop: spacing.lg,
+    ...shadowStyles.medium,
   },
-  cardTitle: {
-    fontSize: fontSize.lg,
-    fontWeight: 'bold',
-    color: colors.textPrimary,
-    marginBottom: spacing.md,
-  },
-  nutritionGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginHorizontal: -spacing.sm,
-  },
-  nutritionItem: {
-    width: '50%',
-    padding: spacing.sm,
-    marginBottom: spacing.sm,
-  },
-  nutritionLabel: {
-    fontSize: fontSize.sm,
-    color: colors.textSecondary,
-    marginBottom: spacing.xs,
-  },
-  nutritionValue: {
-    fontSize: fontSize.lg,
-    fontWeight: 'bold',
-    color: colors.textPrimary,
-  },
-  ratingsContainer: {
-    marginBottom: spacing.lg,
-  },
-  prosConsContainer: {
-    flexDirection: 'row',
-    marginHorizontal: -spacing.sm,
-  },
-  prosCard: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    padding: spacing.md,
-    borderRadius: borderRadius.md,
-    marginHorizontal: spacing.sm,
-    borderLeftWidth: 4,
-    borderLeftColor: colors.success,
-    elevation: 2,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-  },
-  consCard: {
-    flex: 1,
-    backgroundColor: colors.surface,
-    padding: spacing.md,
-    borderRadius: borderRadius.md,
-    marginHorizontal: spacing.sm,
-    borderLeftWidth: 4,
-    borderLeftColor: colors.danger,
-    elevation: 2,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-  },
-  prosConsHeader: {
+  infoHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: spacing.md,
   },
-  prosConsTitle: {
-    fontSize: fontSize.md,
+  infoTitle: {
+    fontSize: fontSize.lg,
     fontWeight: 'bold',
     color: colors.textPrimary,
     marginLeft: spacing.sm,
   },
-  listItem: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: spacing.sm,
-  },
-  listItemText: {
-    fontSize: fontSize.sm,
-    color: colors.textSecondary,
-    marginLeft: spacing.sm,
-    flex: 1,
-    lineHeight: 18,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: spacing.sm,
-  },
-  sectionTitle: {
-    fontSize: fontSize.xl,
-    fontWeight: 'bold',
-    color: colors.textPrimary,
-    marginLeft: spacing.sm,
-  },
-  sectionDescription: {
-    fontSize: fontSize.md,
-    color: colors.textSecondary,
-    marginBottom: spacing.lg,
-  },
-  dishSection: {
-    marginBottom: spacing.xl,
-  },
-  dishSectionHeader: {
+  infoRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: spacing.md,
+    paddingVertical: spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
   },
-  dishSectionTitle: {
-    fontSize: fontSize.lg,
-    fontWeight: 'bold',
+  infoLabel: {
+    fontSize: fontSize.md,
+    color: colors.textSecondary,
+  },
+  infoValue: {
+    fontSize: fontSize.md,
+    fontWeight: '600',
     color: colors.textPrimary,
   },
-  platformBadge: {
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    borderRadius: borderRadius.round,
+  filterContainer: {
+    backgroundColor: colors.surface,
+    borderRadius: borderRadius.lg,
+    padding: spacing.lg,
+    marginBottom: spacing.lg,
+    ...shadowStyles.medium,
   },
-  platformBadgeText: {
-    fontSize: fontSize.xs,
+  filterTitle: {
+    fontSize: fontSize.md,
     fontWeight: 'bold',
+    color: colors.textPrimary,
+    marginBottom: spacing.md,
+  },
+  filterButtons: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  filterButton: {
+    flex: 1,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: borderRadius.md,
+    backgroundColor: colors.surfaceLight,
+    borderWidth: 1,
+    borderColor: colors.border,
+    alignItems: 'center',
+  },
+  filterButtonActive: {
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
+  },
+  filterButtonText: {
+    fontSize: fontSize.sm,
+    fontWeight: '600',
+    color: colors.textSecondary,
+  },
+  filterButtonTextActive: {
     color: colors.surface,
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: spacing.xxl,
+  },
+  emptyText: {
+    fontSize: fontSize.lg,
+    fontWeight: 'bold',
+    color: colors.textSecondary,
+    marginTop: spacing.md,
+  },
+  emptySubtext: {
+    fontSize: fontSize.md,
+    color: colors.textLight,
+    marginTop: spacing.xs,
   },
 });
 

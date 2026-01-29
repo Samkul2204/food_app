@@ -1,0 +1,377 @@
+[
+  {
+    "id": "1",
+    "barcode": "8901234567890",
+    "name": "Balaji Wafers",
+    "category": "Chips/Snacks",
+    "manufacturer": "Balaji Snacks",
+    "nutrition": {
+      "fat": 25,
+      "sodium": 600,
+      "fiber": 1,
+      "sugar": 2,
+      "additives": 5
+    },
+    "ingredients": "Potatoes, Vegetable Oil, Salt, Spices"
+  },
+  {
+    "id": "2",
+    "barcode": "8902345678901",
+    "name": "Lay's Classic Salted",
+    "category": "Chips/Snacks",
+    "manufacturer": "PepsiCo",
+    "nutrition": {
+      "fat": 30,
+      "sodium": 550,
+      "fiber": 1,
+      "sugar": 1,
+      "additives": 4
+    },
+    "ingredients": "Potatoes, Vegetable Oil, Salt"
+  },
+  {
+    "id": "3",
+    "barcode": "8903456789012",
+    "name": "Haldiram's Namkeen",
+    "category": "Snacks",
+    "manufacturer": "Haldiram's",
+    "nutrition": {
+      "fat": 22,
+      "sodium": 700,
+      "fiber": 2,
+      "sugar": 3,
+      "additives": 6
+    },
+    "ingredients": "Gram Flour, Edible Oil, Spices, Salt"
+  },
+  {
+    "id": "4",
+    "barcode": "8904567890123",
+    "name": "Britannia Digestive Biscuits",
+    "category": "Biscuits",
+    "manufacturer": "Britannia",
+    "nutrition": {
+      "fat": 15,
+      "sodium": 350,
+      "fiber": 3,
+      "sugar": 8,
+      "additives": 3
+    },
+    "ingredients": "Whole Wheat Flour, Sugar, Edible Oil, Raising Agents"
+  },
+  {
+    "id": "5",
+    "barcode": "8905678901234",
+    "name": "Nestlé Milo",
+    "category": "Beverages",
+    "manufacturer": "Nestlé",
+    "nutrition": {
+      "fat": 3,
+      "sodium": 100,
+      "fiber": 0,
+      "sugar": 20,
+      "additives": 4
+    },
+    "ingredients": "Malt Extract, Sugar, Cocoa, Milk Solids"
+  },
+  {
+    "id": "6",
+    "barcode": "8906789012345",
+    "name": "Amul Milk",
+    "category": "Dairy",
+    "manufacturer": "Amul",
+    "nutrition": {
+      "fat": 4,
+      "sodium": 50,
+      "fiber": 0,
+      "sugar": 5,
+      "additives": 0
+    },
+    "ingredients": "Pasteurized Milk"
+  },
+  {
+    "id": "7",
+    "barcode": "8907890123456",
+    "name": "Minute Maid Orange Juice",
+    "category": "Beverages",
+    "manufacturer": "Coca-Cola",
+    "nutrition": {
+      "fat": 0,
+      "sodium": 10,
+      "fiber": 0,
+      "sugar": 18,
+      "additives": 3
+    },
+    "ingredients": "Orange Juice Concentrate, Water, Sugar"
+  },
+  {
+    "id": "8",
+    "barcode": "8908901234567",
+    "name": "Real Fruit Juice",
+    "category": "Beverages",
+    "manufacturer": "Dabur",
+    "nutrition": {
+      "fat": 0,
+      "sodium": 5,
+      "fiber": 1,
+      "sugar": 14,
+      "additives": 1
+    },
+    "ingredients": "Fruit Juice Pulp, Water, Sugar"
+  },
+  {
+    "id": "9",
+    "barcode": "8909012345678",
+    "name": "Maggi Noodles",
+    "category": "Instant Food",
+    "manufacturer": "Nestlé",
+    "nutrition": {
+      "fat": 14,
+      "sodium": 900,
+      "fiber": 1,
+      "sugar": 2,
+      "additives": 7
+    },
+    "ingredients": "Wheat Flour, Edible Vegetable Oil, Salt, Spices"
+  },
+  {
+    "id": "10",
+    "barcode": "8900123456789",
+    "name": "Oreo Biscuits",
+    "category": "Biscuits",
+    "manufacturer": "Mondelez",
+    "nutrition": {
+      "fat": 18,
+      "sodium": 200,
+      "fiber": 1,
+      "sugar": 12,
+      "additives": 5
+    },
+    "ingredients": "Wheat Flour, Sugar, Palm Oil, Cocoa"
+  },
+  {
+    "id": "11",
+    "barcode": "8911234567890",
+    "name": "Good Day Cashew",
+    "category": "Biscuits",
+    "manufacturer": "Britannia",
+    "nutrition": {
+      "fat": 20,
+      "sodium": 150,
+      "fiber": 1,
+      "sugar": 10,
+      "additives": 4
+    },
+    "ingredients": "Wheat Flour, Sugar, Cashew Nuts, Edible Oil"
+  },
+  {
+    "id": "12",
+    "barcode": "8912345678901",
+    "name": "Parle-G Biscuits",
+    "category": "Biscuits",
+    "manufacturer": "Parle Products",
+    "nutrition": {
+      "fat": 12,
+      "sodium": 250,
+      "fiber": 0,
+      "sugar": 8,
+      "additives": 2
+    },
+    "ingredients": "Wheat Flour, Sugar, Edible Oil, Milk Solids"
+  },
+  {
+    "id": "13",
+    "barcode": "8913456789012",
+    "name": "Kurkure Masala Munch",
+    "category": "Chips/Snacks",
+    "manufacturer": "PepsiCo",
+    "nutrition": {
+      "fat": 28,
+      "sodium": 650,
+      "fiber": 1,
+      "sugar": 3,
+      "additives": 6
+    },
+    "ingredients": "Corn Meal, Rice Meal, Edible Oil, Spices"
+  },
+  {
+    "id": "14",
+    "barcode": "8914567890123",
+    "name": "Cheetos",
+    "category": "Chips/Snacks",
+    "manufacturer": "PepsiCo",
+    "nutrition": {
+      "fat": 26,
+      "sodium": 500,
+      "fiber": 0,
+      "sugar": 2,
+      "additives": 5
+    },
+    "ingredients": "Corn Meal, Vegetable Oil, Cheese Powder, Salt"
+  },
+  {
+    "id": "15",
+    "barcode": "8915678901234",
+    "name": "Sunfeast Dark Fantasy",
+    "category": "Biscuits",
+    "manufacturer": "ITC",
+    "nutrition": {
+      "fat": 22,
+      "sodium": 180,
+      "fiber": 1,
+      "sugar": 14,
+      "additives": 5
+    },
+    "ingredients": "Wheat Flour, Sugar, Cocoa, Edible Oil"
+  },
+  {
+    "id": "16",
+    "barcode": "8916789012345",
+    "name": "Britannia Marie Gold",
+    "category": "Biscuits",
+    "manufacturer": "Britannia",
+    "nutrition": {
+      "fat": 14,
+      "sodium": 300,
+      "fiber": 2,
+      "sugar": 5,
+      "additives": 2
+    },
+    "ingredients": "Wheat Flour, Sugar, Edible Oil, Milk Solids"
+  },
+  {
+    "id": "17",
+    "barcode": "8917890123456",
+    "name": "Thumbs Up",
+    "category": "Beverages",
+    "manufacturer": "Coca-Cola",
+    "nutrition": {
+      "fat": 0,
+      "sodium": 30,
+      "fiber": 0,
+      "sugar": 39,
+      "additives": 4
+    },
+    "ingredients": "Carbonated Water, Sugar, Caramel Color, Caffeine"
+  },
+  {
+    "id": "18",
+    "barcode": "8918901234567",
+    "name": "Pepsi",
+    "category": "Beverages",
+    "manufacturer": "PepsiCo",
+    "nutrition": {
+      "fat": 0,
+      "sodium": 25,
+      "fiber": 0,
+      "sugar": 41,
+      "additives": 4
+    },
+    "ingredients": "Carbonated Water, Sugar, Caramel Color, Caffeine"
+  },
+  {
+    "id": "19",
+    "barcode": "8919012345678",
+    "name": "Coca-Cola",
+    "category": "Beverages",
+    "manufacturer": "Coca-Cola",
+    "nutrition": {
+      "fat": 0,
+      "sodium": 35,
+      "fiber": 0,
+      "sugar": 39,
+      "additives": 4
+    },
+    "ingredients": "Carbonated Water, Sugar, Caramel Color, Phosphoric Acid"
+  },
+  {
+    "id": "20",
+    "barcode": "8920123456789",
+    "name": "Bournvita",
+    "category": "Beverages",
+    "manufacturer": "Cadbury",
+    "nutrition": {
+      "fat": 2,
+      "sodium": 120,
+      "fiber": 2,
+      "sugar": 15,
+      "additives": 3
+    },
+    "ingredients": "Malt Extract, Sugar, Cocoa, Vitamins, Minerals"
+  },
+  {
+    "id": "21",
+    "barcode": "8921234567890",
+    "name": "Horlicks",
+    "category": "Beverages",
+    "manufacturer": "GSK",
+    "nutrition": {
+      "fat": 3,
+      "sodium": 150,
+      "fiber": 2,
+      "sugar": 12,
+      "additives": 3
+    },
+    "ingredients": "Wheat Flour, Malt Extract, Milk Solids, Minerals"
+  },
+  {
+    "id": "22",
+    "barcode": "8922345678901",
+    "name": "Complan",
+    "category": "Beverages",
+    "manufacturer": "Heinz",
+    "nutrition": {
+      "fat": 4,
+      "sodium": 180,
+      "fiber": 3,
+      "sugar": 14,
+      "additives": 2
+    },
+    "ingredients": "Skimmed Milk Powder, Sugar, Vegetable Oil, Vitamins"
+  },
+  {
+    "id": "23",
+    "barcode": "8923456789012",
+    "name": "Iyengar Bakery Biscuits",
+    "category": "Biscuits",
+    "manufacturer": "Iyengar Bakery",
+    "nutrition": {
+      "fat": 16,
+      "sodium": 200,
+      "fiber": 2,
+      "sugar": 9,
+      "additives": 2
+    },
+    "ingredients": "Wheat Flour, Sugar, Butter, Milk"
+  },
+  {
+    "id": "24",
+    "barcode": "8924567890123",
+    "name": "Bingo! Mad Angles",
+    "category": "Chips/Snacks",
+    "manufacturer": "ITC",
+    "nutrition": {
+      "fat": 24,
+      "sodium": 580,
+      "fiber": 1,
+      "sugar": 4,
+      "additives": 5
+    },
+    "ingredients": "Corn Meal, Rice Meal, Edible Oil, Spices"
+  },
+  {
+    "id": "25",
+    "barcode": "8925678901234",
+    "name": "Moong Dal Namkeen",
+    "category": "Snacks",
+    "manufacturer": "Local Brand",
+    "nutrition": {
+      "fat": 18,
+      "sodium": 450,
+      "fiber": 5,
+      "sugar": 2,
+      "additives": 2
+    },
+    "ingredients": "Moong Dal, Edible Oil, Salt, Spices"
+  }
+]

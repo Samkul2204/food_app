@@ -1,369 +1,393 @@
-# Product Analyzer Mobile App
+# Food Health Analyzer 🍎📱
 
-A comprehensive React Native mobile application built with Expo that analyzes product images, provides health and popularity ratings, suggests healthier alternatives, and recommends complementary dishes from food delivery platforms like Zomato and Swiggy.
+A complete full-stack mobile application for analyzing food health using barcode scanning and providing personalized recommendations.
 
-## Features
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Platform](https://img.shields.io/badge/platform-React%20Native-lightblue)
+![Backend](https://img.shields.io/badge/backend-Node%2FExpress-green)
 
-### 🎯 Core Functionality
+## 🌟 Features
 
-1. **Image Upload & Capture**
-   - Upload product images from gallery
-   - Take photos directly using the camera
-   - Image preview with edit options
+### Frontend (React Native + Expo)
+- 📸 **Barcode Scanner**: Real-time camera-based barcode detection
+- 🖼️ **Image Upload**: Upload product images from gallery or camera
+- 💚 **Health Analysis**: Instant health ratings with emoji indicators
+- ⭐ **Star Ratings**: 1-5 star rating system based on nutrition
+- 🍽️ **Recommendations**: Discover healthy dishes from Zomato & Swiggy
+- 💰 **Price Filtering**: Filter recommendations by price (₹100, ₹200)
+- 🎨 **Pastel Theme**: Beautiful, modern UI with cute design
+- 📱 **Cross-Platform**: Works on Android, iOS, and Web
 
-2. **Product Analysis**
-   - Health score rating (based on nutritional factors)
-   - Popularity score rating
-   - Overall rating calculation
-   - Detailed nutritional information
-   - Pros and cons analysis
+### Backend (Node.js + Express)
+- 🔍 **Food Analysis**: Analyze products by barcode
+- 📊 **Health Algorithm**: Calculate health status based on nutrition
+- 🍲 **Recommendations API**: Get filtered dish recommendations
+- 💾 **JSON Storage**: Simple file-based database
+- 🛡️ **CORS Enabled**: Ready for frontend integration
+- 📝 **RESTful API**: Clean, documented endpoints
 
-3. **Healthier Alternatives**
-   - Suggests better product alternatives
-   - Comparative health scores
-   - Price ranges and availability information
-   - Reasoning for each recommendation
-
-4. **Dish Suggestions**
-   - Integration with Zomato and Swiggy (mock API)
-   - Dishes that pair well with the product
-   - Price ranges for each dish
-   - Restaurant information and ratings
-   - Complementary pairing descriptions
-
-### 🎨 UI/UX Features
-
-- Clean and intuitive mobile-friendly design
-- Smooth gradient animations
-- Tab-based navigation for organized content
-- Loading states and animations
-- Responsive layout for various screen sizes
-- Material Design-inspired components
-
-## Tech Stack
-
-- **Framework**: React Native with Expo
-- **Navigation**: React Navigation (Native Stack)
-- **UI Components**: Custom components with React Native
-- **Icons**: Expo Vector Icons (Ionicons)
-- **Gradients**: Expo Linear Gradient
-- **Image Handling**: Expo Image Picker
-- **Safe Areas**: React Native Safe Area Context
-
-## Project Structure
+## 🏗️ Architecture
 
 ```
-project/
-├── src/
-│   ├── components/         # Reusable UI components
-│   │   ├── RatingCard.js
-│   │   ├── AlternativeCard.js
-│   │   ├── DishCard.js
-│   │   └── LoadingOverlay.js
-│   ├── screens/           # Screen components
-│   │   ├── HomeScreen.js
-│   │   └── ResultsScreen.js
-│   ├── services/          # API and business logic
-│   │   └── productService.js
-│   ├── utils/             # Helper functions
-│   │   └── imagePickerHelper.js
-│   ├── styles/            # Shared styles and themes
-│   │   └── colors.js
-│   └── data/              # Mock data and databases
-│       ├── products.js
-│       └── dishes.js
-├── assets/                # Images, fonts, etc.
-├── App.js                 # Main app entry point
-├── app.json              # Expo configuration
-└── package.json          # Dependencies
-
+┌─────────────────┐         API Calls         ┌─────────────────┐
+│   React Native  │ ◄──────────────────────► │   Express API    │
+│   Mobile App    │                          │   (Port 5000)    │
+└─────────────────┘                          └─────────────────┘
+       │                                           │
+       │                                           │
+    Expo                                       JSON Files
+  (Camera,                                   (Foods,
+   Gallery,                                   Recommendations)
+   Image Picker)
 ```
 
-## Installation
-
-### Prerequisites
+## 📋 Prerequisites
 
 - Node.js (v14 or higher)
 - npm or yarn
-- Expo CLI (optional, will be installed automatically)
-- For iOS: macOS with Xcode (or use Expo Go app)
-- For Android: Android Studio (or use Expo Go app)
+- Expo Go app (for mobile testing)
 
-### Setup Steps
+## 🚀 Quick Start
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd project
-   ```
+### 1. Clone and Install
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**
-   ```bash
-   npm start
-   ```
-
-   Or use specific platforms:
-   ```bash
-   npm run android   # For Android
-   npm run ios       # For iOS (macOS only)
-   npm run web       # For web browser
-   ```
-
-## Running the App
-
-### Using Expo Go (Recommended for Quick Testing)
-
-1. Install Expo Go app on your mobile device:
-   - [iOS App Store](https://apps.apple.com/app/expo-go/id982107779)
-   - [Google Play Store](https://play.google.com/store/apps/details?id=host.exp.exponent)
-
-2. Start the development server:
-   ```bash
-   npm start
-   ```
-
-3. Scan the QR code displayed in the terminal or browser with:
-   - iOS: Camera app
-   - Android: Expo Go app
-
-### Building for Production
-
-#### Android APK
 ```bash
-expo build:android
+# Install backend dependencies
+cd backend
+npm install
+
+# Install frontend dependencies
+cd ..
+npm install
 ```
 
-#### iOS IPA
+### 2. Start Backend Server
+
 ```bash
-expo build:ios
+cd backend
+npm start
 ```
 
-## Configuration
+Backend will run on `http://localhost:5000`
 
-### Camera and Gallery Permissions
+### 3. Start Frontend App
 
-The app requires camera and media library permissions, which are configured in `app.json`:
+```bash
+npm start
+```
+
+Press `a` for Android or `i` for iOS
+
+### 4. Test the App
+
+1. On home screen, tap **"Scan Barcode"**
+2. Use a sample barcode: `8901234567890` (Balaji Wafers)
+3. View health analysis and recommendations
+
+## 📱 Screens
+
+### 1. Home Screen
+- Two main options: Scan Barcode or Upload Image
+- Clean, welcoming design
+- Step-by-step guide
+
+### 2. Barcode Scanner
+- Real-time camera feed
+- Auto-detects barcodes
+- Visual scan area indicators
+
+### 3. Results Screen
+**Results Tab:**
+- Product information card
+- Health status with emoji
+- Star rating
+- Nutritional values
+- Health message
+
+**Recommendations Tab:**
+- List of healthy dishes
+- Price filter buttons
+- Source badges (Zomato/Swiggy)
+- Dish details and ratings
+
+## 🔧 Configuration
+
+### Backend Configuration
+
+Edit `backend/.env`:
+```env
+PORT=5000
+NODE_ENV=development
+```
+
+### Frontend Configuration
+
+Edit `src/services/api.js` for production API URL:
+
+```javascript
+const API_BASE_URL = 'http://your-server.com:5000/api';
+```
+
+**Note**: For device testing, use your computer's IP address:
+```javascript
+const API_BASE_URL = 'http://192.168.1.X:5000/api';
+```
+
+## 📊 Health Analysis Algorithm
+
+The health status is determined by analyzing nutrition values:
+
+### Thresholds
+| Nutrient | Healthy Limit | Unhealthy If |
+|----------|--------------|--------------|
+| Fat | ≤ 20g | > 20g |
+| Sodium | ≤ 500mg | > 500mg |
+| Fiber | ≥ 3g | < 3g |
+| Sugar | ≤ 15g | > 15g |
+
+### Rating System
+- **0 unhealthy factors** → 😊 Healthy (5 stars)
+- **1 unhealthy factor** → 😊 Moderately Healthy (4 stars)
+- **2 unhealthy factors** → 😐 Moderately Unhealthy (2-3 stars)
+- **3+ unhealthy factors** → 😟 Unhealthy (1-2 stars)
+- **> 5 additives** → Reduce rating by 1 star
+
+## 📁 Project Structure
+
+```
+food-health-analyzer/
+├── backend/                    # Node.js/Express API
+│   ├── server.js               # Main server
+│   ├── package.json
+│   ├── .env
+│   ├── routes/                 # API routes
+│   ├── controllers/            # Business logic
+│   ├── data/                   # JSON databases
+│   │   ├── foods.json          # 25+ products
+│   │   └── recommendations.json # 35+ dishes
+│   ├── middleware/             # Error handling
+│   └── utils/                  # Helpers
+│       └── healthAnalyzer.js   # Health algorithm
+├── src/                        # React Native frontend
+│   ├── components/             # UI components
+│   ├── screens/                # App screens
+│   ├── services/               # API services
+│   ├── styles/                 # Theme & styles
+│   ├── utils/                  # Utilities
+│   └── data/                   # Mock data
+├── App.js                      # Root component
+├── package.json                # Frontend deps
+└── app.json                    # Expo config
+```
+
+## 🧪 Sample Barcodes
+
+Here are some barcodes available in the database:
+
+### Healthy Products
+- `8906789012345` - Amul Milk ⭐⭐⭐⭐⭐
+- `8908901234567` - Real Fruit Juice ⭐⭐⭐⭐⭐
+
+### Unhealthy Products
+- `8901234567890` - Balaji Wafers ⭐⭐
+- `8902345678901` - Lay's Classic Salted ⭐
+- `8909012345678` - Maggi Noodles ⭐
+
+See [BARCODES_FOR_TESTING.md](BARCODES_FOR_TESTING.md) for complete list.
+
+## 📖 API Documentation
+
+Complete API documentation is available in [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
+
+### Main Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/foods/analyze-food` | Analyze food by barcode |
+| GET | `/api/foods` | Get all foods |
+| GET | `/api/recommendations` | Get recommendations |
+| GET | `/api/recommendations/:id` | Get recommendation by ID |
+
+### Example Request
+
+```bash
+curl -X POST http://localhost:5000/api/foods/analyze-food \
+  -H "Content-Type: application/json" \
+  -d '{"barcode":"8901234567890"}'
+```
+
+### Example Response
 
 ```json
 {
-  "plugins": [
-    [
-      "expo-image-picker",
-      {
-        "photosPermission": "The app needs access to your photos to analyze product images.",
-        "cameraPermission": "The app needs access to your camera to capture product images."
-      }
-    ]
-  ]
+  "success": true,
+  "data": {
+    "productName": "Balaji Wafers",
+    "healthyStatus": "Unhealthy",
+    "rating": 2,
+    "nutrition": {
+      "fat": 25,
+      "sodium": 600,
+      "fiber": 1,
+      "additives": 5
+    }
+  }
 }
 ```
 
-## App Features in Detail
+## 🎨 UI Features
 
-### Home Screen
+### Pastel Color Theme
+- Soft, pleasant colors
+- Good contrast for accessibility
+- Consistent design language
 
-- **Hero Section**: Displays app title and description with gradient background
-- **Image Upload**: Tap to select from gallery or take a photo
-- **Feature Cards**: Highlights key app capabilities
-- **Analyze Button**: Initiates product analysis
+### Emoji Indicators
+- 😊 Healthy
+- 😐 Moderately Healthy/Unhealthy
+- 😟 Unhealthy
 
-### Results Screen
+### Gradient Cards
+- Beautiful gradient backgrounds
+- Shadow effects
+- Rounded corners
 
-#### Ratings Tab
-- Nutritional information grid
-- Health score with visual progress bar
-- Popularity score with visual progress bar
-- Overall rating
-- Pros and cons comparison
+## 📦 Dependencies
 
-#### Alternatives Tab
-- List of healthier alternatives
-- Health score comparison
-- Price and availability information
-- Reasoning for each suggestion
-
-#### Dishes Tab
-- Zomato dish suggestions
-- Swiggy dish suggestions
-- Restaurant information
-- Price ranges
-- Ratings and reviews
-- Complementary pairing descriptions
-
-## API Integration
-
-Currently, the app uses mock data for product analysis and dish suggestions. To integrate with real APIs:
-
-### Zomato API Integration
-
-1. Get API key from [Zomato Developers](https://developers.zomato.com/api)
-2. Update `src/services/productService.js`:
-
-```javascript
-const ZOMATO_API_KEY = 'your-api-key';
-const ZOMATO_BASE_URL = 'https://developers.zomato.com/api/v2.1';
-
-export const fetchZomatoDishes = async (query) => {
-  const response = await fetch(
-    `${ZOMATO_BASE_URL}/search?q=${query}`,
-    {
-      headers: {
-        'user-key': ZOMATO_API_KEY,
-      },
-    }
-  );
-  return response.json();
-};
+### Frontend
+```json
+{
+  "expo": "~54.0.32",
+  "react-native": "0.81.5",
+  "@react-navigation/native": "^7.1.28",
+  "@react-navigation/native-stack": "^7.11.0",
+  "@react-navigation/bottom-tabs": "^7.2.1",
+  "expo-camera": "~16.0.7",
+  "expo-image-picker": "^17.0.10",
+  "axios": "^1.6.7"
+}
 ```
 
-### Swiggy API Integration
-
-Swiggy doesn't have a public API, but you can use web scraping or partner APIs if available.
-
-### Product Analysis API
-
-For real-time product analysis, consider integrating:
-- Google Cloud Vision API for image recognition
-- Nutritionix API for nutritional data
-- Custom ML model for product identification
-
-## Customization
-
-### Changing Colors and Theme
-
-Edit `src/styles/colors.js`:
-
-```javascript
-export const colors = {
-  primary: '#FF6B35',      // Main brand color
-  secondary: '#004E89',    // Secondary color
-  accent: '#F77F00',       // Accent color
-  // ... more colors
-};
+### Backend
+```json
+{
+  "express": "^4.18.2",
+  "cors": "^2.8.5",
+  "dotenv": "^16.3.1"
+}
 ```
 
-### Adding More Products
+## 🔐 Permissions
 
-Edit `src/data/products.js` to add more products to the database:
+### Android
+- Camera access for barcode scanning
+- Storage access for image gallery
 
-```javascript
-export const productsDatabase = {
-  'your-product-key': {
-    name: 'Product Name',
-    category: 'Category',
-    healthScore: 7.5,
-    popularityScore: 8.0,
-    // ... more properties
-  },
-};
+### iOS
+- Camera access
+- Photo library access
+
+Permissions are configured in `app.json`.
+
+## 🐛 Troubleshooting
+
+### Backend Issues
+
+**Server not starting:**
+```bash
+# Check if port 5000 is in use
+lsof -i :5000
+
+# Kill process
+kill -9 <PID>
 ```
 
-### Adding More Dishes
-
-Edit `src/data/dishes.js` to add more dish suggestions:
-
-```javascript
-export const dishSuggestions = {
-  'product-key': {
-    zomato: [/* dish objects */],
-    swiggy: [/* dish objects */],
-  },
-};
+**Database errors:**
+```bash
+cd backend
+npm run seed  # Validate data files
 ```
 
-## Development
+### Frontend Issues
 
-### Running Tests
+**Camera not working:**
+- Check device permissions
+- Restart Expo app
+- Try on different device/simulator
+
+**API connection failed:**
+- Verify backend is running on port 5000
+- Check API URL in `src/services/api.js`
+- Use IP address instead of localhost for device testing
+
+**Barcode not scanning:**
+- Ensure good lighting
+- Hold device steady
+- Try different barcode formats
+- Use sample barcodes from list
+
+## 🚢 Deployment
+
+### Backend (Production)
 
 ```bash
-npm test
+# Set environment variables
+export NODE_ENV=production
+export PORT=5000
+
+# Start with PM2 (recommended)
+pm2 start backend/server.js --name food-api
+
+# Or with node
+cd backend && npm start
 ```
 
-### Linting
+### Frontend (Production)
 
 ```bash
-npm run lint
+# Build with EAS
+eas build --platform android
+eas build --platform ios
+
+# Or use Expo Application Services
+eas submit --platform android
 ```
 
-### Formatting Code
+See [FRONTEND_README.md](FRONTEND_README.md) for detailed build instructions.
 
-```bash
-npm run format
-```
+## 📚 Documentation
 
-## Troubleshooting
+- [API Documentation](API_DOCUMENTATION.md) - Complete API reference
+- [Backend README](backend/README.md) - Backend setup and details
+- [Frontend README](FRONTEND_README.md) - Frontend setup and details
+- [Sample Barcodes](BARCODES_FOR_TESTING.md) - Testing barcodes list
 
-### Common Issues
+## 🤝 Contributing
 
-1. **Metro bundler issues**
-   ```bash
-   npm start -- --reset-cache
-   ```
-
-2. **iOS build issues**
-   ```bash
-   cd ios && pod install && cd ..
-   npm run ios
-   ```
-
-3. **Android build issues**
-   ```bash
-   cd android && ./gradlew clean && cd ..
-   npm run android
-   ```
-
-4. **Permission issues**
-   - Ensure app.json includes proper permissions
-   - Check device settings for camera/gallery access
-
-## Performance Optimization
-
-- Images are compressed to 80% quality
-- Lazy loading for dish cards
-- Optimized re-renders with React.memo
-- Efficient state management
-
-## Future Enhancements
-
-- [ ] Add user authentication
-- [ ] Save favorite alternatives
-- [ ] Order directly from Zomato/Swiggy
-- [ ] Barcode scanning for products
-- [ ] Compare multiple products
-- [ ] Offline mode with cached data
-- [ ] Social sharing features
-- [ ] User reviews and ratings
-- [ ] Personalized recommendations based on preferences
-- [ ] Integration with fitness trackers
-
-## Contributing
+Contributions are welcome! Please follow these steps:
 
 1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
+2. Create a feature branch (`git checkout -b feature/amazing`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing`)
 5. Open a Pull Request
 
-## License
+## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the ISC License.
 
-## Support
+## 👥 Team
 
-For support, email support@productanalyzer.com or open an issue in the GitHub repository.
+Built with ❤️ for healthier eating choices!
 
-## Acknowledgments
+## 🙏 Acknowledgments
 
-- Expo team for the amazing framework
-- React Native community
-- Icon designs from Ionicons
-- Inspiration from various food and health apps
+- Expo team for amazing React Native tooling
+- React Navigation for beautiful navigation
+- Nutritionists for health analysis guidelines
 
 ---
 
-**Made with ❤️ using React Native and Expo**
+**Made with React Native & Node.js**
+
+**Note**: This is a demonstration project. For production use, implement proper authentication, database, and security measures.
