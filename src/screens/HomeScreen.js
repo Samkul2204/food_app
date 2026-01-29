@@ -11,9 +11,8 @@ import {
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { pickImageFromGallery, takePhoto } from '../utils/imagePickerHelper';
-import { analyzeProductImage } from '../services/productService';
 import LoadingOverlay from '../components/LoadingOverlay';
-import { colors, spacing, borderRadius, fontSize } from '../styles/colors';
+import { colors, spacing, borderRadius, fontSize, shadowStyles } from '../styles/colors';
 
 const HomeScreen = ({ navigation }) => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -29,26 +28,6 @@ const HomeScreen = ({ navigation }) => {
 
     if (imageUri) {
       setSelectedImage(imageUri);
-    }
-  };
-
-  const analyzeImage = async () => {
-    if (!selectedImage) {
-      Alert.alert('No Image', 'Please select or capture an image first');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      const productData = await analyzeProductImage(selectedImage);
-      setLoading(false);
-      navigation.navigate('Results', { 
-        productData,
-        imageUri: selectedImage 
-      });
-    } catch (error) {
-      setLoading(false);
-      Alert.alert('Error', 'Failed to analyze the product. Please try again.');
     }
   };
 
@@ -73,10 +52,14 @@ const HomeScreen = ({ navigation }) => {
     );
   };
 
+  const handleScanBarcode = () => {
+    navigation.navigate('BarcodeScanner');
+  };
+
   return (
     <View style={styles.container}>
-      <LoadingOverlay visible={loading} message="Analyzing product..." />
-      
+      <LoadingOverlay visible={loading} message="Processing..." />
+
       <LinearGradient
         colors={colors.gradient1}
         style={styles.header}
@@ -84,19 +67,56 @@ const HomeScreen = ({ navigation }) => {
         end={{ x: 1, y: 1 }}
       >
         <View style={styles.headerContent}>
-          <Ionicons name="nutrition" size={40} color={colors.surface} />
-          <Text style={styles.headerTitle}>Product Analyzer</Text>
+          <Ionicons name="nutrition" size={48} color={colors.surface} />
+          <Text style={styles.headerTitle}>Food Health Analyzer</Text>
           <Text style={styles.headerSubtitle}>
-            Discover healthier alternatives and food pairings
+            Scan, Analyze & Discover Healthy Options
           </Text>
         </View>
       </LinearGradient>
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
-        <View style={styles.uploadSection}>
-          <Text style={styles.sectionTitle}>Upload Product Image</Text>
-          
-          {selectedImage ? (
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Choose an Option</Text>
+
+          <TouchableOpacity style={styles.optionCard} onPress={handleScanBarcode}>
+            <LinearGradient
+              colors={colors.gradient2}
+              style={styles.cardGradient}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+            >
+              <View style={styles.cardIconContainer}>
+                <Ionicons name="barcode" size={40} color={colors.surface} />
+              </View>
+              <Text style={styles.cardTitle}>Scan Barcode</Text>
+              <Text style={styles.cardDescription}>
+                Use camera to scan product barcode
+              </Text>
+            </LinearGradient>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.optionCard} onPress={showImageSourceOptions}>
+            <LinearGradient
+              colors={colors.gradient3}
+              style={styles.cardGradient}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+            >
+              <View style={styles.cardIconContainer}>
+                <Ionicons name="image" size={40} color={colors.surface} />
+              </View>
+              <Text style={styles.cardTitle}>Upload Image</Text>
+              <Text style={styles.cardDescription}>
+                Upload product image from gallery or camera
+              </Text>
+            </LinearGradient>
+          </TouchableOpacity>
+        </View>
+
+        {selectedImage && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>Selected Image</Text>
             <View style={styles.imagePreviewContainer}>
               <Image source={{ uri: selectedImage }} style={styles.imagePreview} />
               <TouchableOpacity
@@ -106,88 +126,71 @@ const HomeScreen = ({ navigation }) => {
                 <Ionicons name="close-circle" size={32} color={colors.danger} />
               </TouchableOpacity>
             </View>
-          ) : (
             <TouchableOpacity
-              style={styles.uploadBox}
-              onPress={showImageSourceOptions}
+              style={styles.analyzeButton}
+              onPress={() => {
+                Alert.alert(
+                  'Note',
+                  'Image analysis is a mock feature. Please use the Barcode Scanner for full functionality.',
+                  [
+                    { text: 'OK', onPress: () => {} },
+                  ]
+                );
+              }}
             >
-              <Ionicons name="camera" size={64} color={colors.textLight} />
-              <Text style={styles.uploadText}>Tap to capture or select image</Text>
-              <Text style={styles.uploadSubtext}>
-                Upload a product image to get started
-              </Text>
-            </TouchableOpacity>
-          )}
-
-          <View style={styles.buttonContainer}>
-            {selectedImage && (
-              <TouchableOpacity
-                style={styles.changeButton}
-                onPress={showImageSourceOptions}
+              <LinearGradient
+                colors={colors.gradient1}
+                style={styles.analyzeButtonGradient}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 0 }}
               >
-                <Ionicons name="images" size={20} color={colors.secondary} />
-                <Text style={styles.changeButtonText}>Change Image</Text>
-              </TouchableOpacity>
-            )}
+                <Ionicons name="search" size={24} color={colors.surface} />
+                <Text style={styles.analyzeButtonText}>Analyze Image</Text>
+              </LinearGradient>
+            </TouchableOpacity>
           </View>
-        </View>
+        )}
 
-        <View style={styles.featuresSection}>
-          <Text style={styles.sectionTitle}>What You'll Get</Text>
-          
-          <View style={styles.featureCard}>
-            <View style={styles.featureIcon}>
-              <Ionicons name="analytics" size={24} color={colors.primary} />
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>How It Works</Text>
+
+          <View style={styles.stepContainer}>
+            <View style={styles.stepNumber}>
+              <Text style={styles.stepNumberText}>1</Text>
             </View>
-            <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Health & Popularity Rating</Text>
-              <Text style={styles.featureDescription}>
-                Get comprehensive ratings based on health factors and popularity
+            <View style={styles.stepContent}>
+              <Text style={styles.stepTitle}>Scan or Upload</Text>
+              <Text style={styles.stepDescription}>
+                Use barcode scanner or upload product image
               </Text>
             </View>
           </View>
 
-          <View style={styles.featureCard}>
-            <View style={styles.featureIcon}>
-              <Ionicons name="leaf" size={24} color={colors.success} />
+          <View style={styles.stepContainer}>
+            <View style={styles.stepNumber}>
+              <Text style={styles.stepNumberText}>2</Text>
             </View>
-            <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Healthier Alternatives</Text>
-              <Text style={styles.featureDescription}>
-                Discover better options with nutritional comparisons
+            <View style={styles.stepContent}>
+              <Text style={styles.stepTitle}>Analyze Health</Text>
+              <Text style={styles.stepDescription}>
+                Get health rating and nutritional analysis
               </Text>
             </View>
           </View>
 
-          <View style={styles.featureCard}>
-            <View style={styles.featureIcon}>
-              <Ionicons name="restaurant" size={24} color={colors.accent} />
+          <View style={styles.stepContainer}>
+            <View style={styles.stepNumber}>
+              <Text style={styles.stepNumberText}>3</Text>
             </View>
-            <View style={styles.featureContent}>
-              <Text style={styles.featureTitle}>Food Pairings</Text>
-              <Text style={styles.featureDescription}>
-                Get dish suggestions from Zomato and Swiggy with prices
+            <View style={styles.stepContent}>
+              <Text style={styles.stepTitle}>Get Recommendations</Text>
+              <Text style={styles.stepDescription}>
+                Discover healthy dishes from Zomato & Swiggy
               </Text>
             </View>
           </View>
         </View>
       </ScrollView>
-
-      {selectedImage && (
-        <View style={styles.bottomBar}>
-          <TouchableOpacity style={styles.analyzeButton} onPress={analyzeImage}>
-            <LinearGradient
-              colors={colors.gradient1}
-              style={styles.analyzeButtonGradient}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-            >
-              <Ionicons name="scan" size={24} color={colors.surface} />
-              <Text style={styles.analyzeButtonText}>Analyze Product</Text>
-            </LinearGradient>
-          </TouchableOpacity>
-        </View>
-      )}
     </View>
   );
 };
@@ -210,6 +213,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: colors.surface,
     marginTop: spacing.md,
+    textAlign: 'center',
   },
   headerSubtitle: {
     fontSize: fontSize.md,
@@ -220,10 +224,9 @@ const styles = StyleSheet.create({
   },
   content: {
     flex: 1,
-    padding: spacing.lg,
   },
-  uploadSection: {
-    marginBottom: spacing.xl,
+  section: {
+    padding: spacing.lg,
   },
   sectionTitle: {
     fontSize: fontSize.xl,
@@ -231,43 +234,46 @@ const styles = StyleSheet.create({
     color: colors.textPrimary,
     marginBottom: spacing.md,
   },
-  uploadBox: {
-    backgroundColor: colors.surface,
+  optionCard: {
+    marginBottom: spacing.md,
     borderRadius: borderRadius.lg,
-    borderWidth: 2,
-    borderColor: colors.border,
-    borderStyle: 'dashed',
-    padding: spacing.xxl,
-    alignItems: 'center',
+    overflow: 'hidden',
+    ...shadowStyles.medium,
+  },
+  cardGradient: {
+    padding: spacing.xl,
+    borderRadius: borderRadius.lg,
+  },
+  cardIconContainer: {
+    width: 64,
+    height: 64,
+    borderRadius: borderRadius.round,
+    backgroundColor: 'rgba(255, 255, 255, 0.3)',
     justifyContent: 'center',
-    minHeight: 250,
+    alignItems: 'center',
+    marginBottom: spacing.md,
   },
-  uploadText: {
-    fontSize: fontSize.lg,
-    color: colors.textSecondary,
-    marginTop: spacing.md,
-    fontWeight: '600',
+  cardTitle: {
+    fontSize: fontSize.xl,
+    fontWeight: 'bold',
+    color: colors.surface,
+    marginBottom: spacing.sm,
   },
-  uploadSubtext: {
-    fontSize: fontSize.sm,
-    color: colors.textLight,
-    marginTop: spacing.xs,
-    textAlign: 'center',
+  cardDescription: {
+    fontSize: fontSize.md,
+    color: colors.surface,
+    opacity: 0.9,
   },
   imagePreviewContainer: {
     position: 'relative',
     borderRadius: borderRadius.lg,
     overflow: 'hidden',
     backgroundColor: colors.surface,
-    elevation: 3,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
+    ...shadowStyles.medium,
   },
   imagePreview: {
     width: '100%',
-    height: 300,
+    height: 250,
     resizeMode: 'cover',
   },
   removeButton: {
@@ -277,77 +283,11 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderRadius: borderRadius.round,
   },
-  buttonContainer: {
-    marginTop: spacing.md,
-  },
-  changeButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.surface,
-    padding: spacing.md,
-    borderRadius: borderRadius.md,
-    borderWidth: 1,
-    borderColor: colors.secondary,
-  },
-  changeButtonText: {
-    fontSize: fontSize.md,
-    color: colors.secondary,
-    fontWeight: '600',
-    marginLeft: spacing.sm,
-  },
-  featuresSection: {
-    marginBottom: spacing.xl,
-  },
-  featureCard: {
-    flexDirection: 'row',
-    backgroundColor: colors.surface,
-    padding: spacing.md,
-    borderRadius: borderRadius.md,
-    marginBottom: spacing.md,
-    elevation: 2,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
-  },
-  featureIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: borderRadius.md,
-    backgroundColor: colors.surfaceLight,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: spacing.md,
-  },
-  featureContent: {
-    flex: 1,
-  },
-  featureTitle: {
-    fontSize: fontSize.md,
-    fontWeight: 'bold',
-    color: colors.textPrimary,
-    marginBottom: spacing.xs,
-  },
-  featureDescription: {
-    fontSize: fontSize.sm,
-    color: colors.textSecondary,
-    lineHeight: 18,
-  },
-  bottomBar: {
-    padding: spacing.lg,
-    backgroundColor: colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    elevation: 8,
-    shadowColor: colors.shadow,
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-  },
   analyzeButton: {
-    borderRadius: borderRadius.md,
+    marginTop: spacing.md,
+    borderRadius: borderRadius.lg,
     overflow: 'hidden',
+    ...shadowStyles.large,
   },
   analyzeButtonGradient: {
     flexDirection: 'row',
@@ -360,6 +300,39 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: colors.surface,
     marginLeft: spacing.sm,
+  },
+  stepContainer: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: spacing.lg,
+  },
+  stepNumber: {
+    width: 40,
+    height: 40,
+    borderRadius: borderRadius.round,
+    backgroundColor: colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: spacing.md,
+  },
+  stepNumberText: {
+    fontSize: fontSize.lg,
+    fontWeight: 'bold',
+    color: colors.surface,
+  },
+  stepContent: {
+    flex: 1,
+  },
+  stepTitle: {
+    fontSize: fontSize.lg,
+    fontWeight: 'bold',
+    color: colors.textPrimary,
+    marginBottom: spacing.xs,
+  },
+  stepDescription: {
+    fontSize: fontSize.sm,
+    color: colors.textSecondary,
+    lineHeight: 18,
   },
 });
 

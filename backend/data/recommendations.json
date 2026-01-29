@@ -1,0 +1,352 @@
+[
+  {
+    "id": "1",
+    "name": "Grilled Chicken Salad",
+    "price": 150,
+    "source": "Inspired by Zomato",
+    "rating": 4.5,
+    "category": "Salads",
+    "description": "Fresh grilled chicken with mixed greens",
+    "tags": ["healthy", "protein", "low-carb"]
+  },
+  {
+    "id": "2",
+    "name": "Veggie Bowl",
+    "price": 120,
+    "source": "Inspired by Swiggy",
+    "rating": 4.2,
+    "category": "Bowls",
+    "description": "Healthy vegetable bowl with quinoa",
+    "tags": ["vegan", "healthy", "protein"]
+  },
+  {
+    "id": "3",
+    "name": "Caesar Salad with Lean Protein",
+    "price": 180,
+    "source": "Inspired by Zomato",
+    "rating": 4.6,
+    "category": "Salads",
+    "description": "Classic Caesar with grilled chicken breast",
+    "tags": ["healthy", "protein"]
+  },
+  {
+    "id": "4",
+    "name": "Buddha Bowl",
+    "price": 140,
+    "source": "Inspired by Swiggy",
+    "rating": 4.4,
+    "category": "Bowls",
+    "description": "Colorful bowl with vegetables and grains",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "5",
+    "name": "Green Smoothie",
+    "price": 90,
+    "source": "Inspired by Zomato",
+    "rating": 4.3,
+    "category": "Beverages",
+    "description": "Spinach, banana, and almond milk blend",
+    "tags": ["vegan", "healthy", "detox"]
+  },
+  {
+    "id": "6",
+    "name": "Protein Smoothie",
+    "price": 100,
+    "source": "Inspired by Swiggy",
+    "rating": 4.5,
+    "category": "Beverages",
+    "description": "Whey protein with fruits and nuts",
+    "tags": ["protein", "healthy"]
+  },
+  {
+    "id": "7",
+    "name": "Greek Salad",
+    "price": 110,
+    "source": "Inspired by Zomato",
+    "rating": 4.1,
+    "category": "Salads",
+    "description": "Fresh vegetables with feta cheese and olives",
+    "tags": ["healthy", "mediterranean"]
+  },
+  {
+    "id": "8",
+    "name": "Tofu Stir Fry",
+    "price": 130,
+    "source": "Inspired by Swiggy",
+    "rating": 4.0,
+    "category": "Asian",
+    "description": "Crispy tofu with vegetables in soy sauce",
+    "tags": ["vegan", "protein", "asian"]
+  },
+  {
+    "id": "9",
+    "name": "Quinoa Power Bowl",
+    "price": 160,
+    "source": "Inspired by Zomato",
+    "rating": 4.7,
+    "category": "Bowls",
+    "description": "Quinoa with avocado, chickpeas, and seeds",
+    "tags": ["vegan", "protein", "healthy"]
+  },
+  {
+    "id": "10",
+    "name": "Avocado Toast",
+    "price": 85,
+    "source": "Inspired by Swiggy",
+    "rating": 4.4,
+    "category": "Breakfast",
+    "description": "Whole grain bread with mashed avocado",
+    "tags": ["vegetarian", "healthy"]
+  },
+  {
+    "id": "11",
+    "name": "Grilled Fish",
+    "price": 250,
+    "source": "Inspired by Zomato",
+    "rating": 4.8,
+    "category": "Main Course",
+    "description": "Fresh fish with lemon and herbs",
+    "tags": ["healthy", "protein", "seafood"]
+  },
+  {
+    "id": "12",
+    "name": "Dal Tadka with Brown Rice",
+    "price": 95,
+    "source": "Inspired by Swiggy",
+    "rating": 4.3,
+    "category": "Indian",
+    "description": "Spiced lentils with brown rice",
+    "tags": ["vegan", "protein", "indian"]
+  },
+  {
+    "id": "13",
+    "name": "Grilled Paneer Tikka",
+    "price": 140,
+    "source": "Inspired by Zomato",
+    "rating": 4.5,
+    "category": "Indian",
+    "description": "Marinated paneer with vegetables",
+    "tags": ["vegetarian", "protein"]
+  },
+  {
+    "id": "14",
+    "name": "Vegetable Soup",
+    "price": 70,
+    "source": "Inspired by Swiggy",
+    "rating": 4.1,
+    "category": "Appetizers",
+    "description": "Fresh vegetable broth",
+    "tags": ["vegan", "healthy", "detox"]
+  },
+  {
+    "id": "15",
+    "name": "Chicken Soup",
+    "price": 80,
+    "source": "Inspired by Zomato",
+    "rating": 4.2,
+    "category": "Appetizers",
+    "description": "Clear chicken broth with vegetables",
+    "tags": ["protein", "healthy"]
+  },
+  {
+    "id": "16",
+    "name": "Mixed Fruit Bowl",
+    "price": 65,
+    "source": "Inspired by Swiggy",
+    "rating": 4.4,
+    "category": "Desserts",
+    "description": "Seasonal fresh fruits",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "17",
+    "name": "Sprouts Salad",
+    "price": 55,
+    "source": "Inspired by Zomato",
+    "rating": 4.0,
+    "category": "Salads",
+    "description": "Mixed sprouts with lemon dressing",
+    "tags": ["vegan", "protein", "healthy"]
+  },
+  {
+    "id": "18",
+    "name": "Egg White Omelette",
+    "price": 75,
+    "source": "Inspired by Swiggy",
+    "rating": 4.3,
+    "category": "Breakfast",
+    "description": "Egg whites with vegetables",
+    "tags": ["protein", "healthy"]
+  },
+  {
+    "id": "19",
+    "name": "Sushi Platter",
+    "price": 280,
+    "source": "Inspired by Zomato",
+    "rating": 4.9,
+    "category": "Japanese",
+    "description": "Fresh sushi with fish and vegetables",
+    "tags": ["protein", "healthy", "seafood"]
+  },
+  {
+    "id": "20",
+    "name": "Idli Sambar",
+    "price": 50,
+    "source": "Inspired by Swiggy",
+    "rating": 4.5,
+    "category": "Indian",
+    "description": "Steamed rice cakes with lentil soup",
+    "tags": ["vegan", "protein", "healthy"]
+  },
+  {
+    "id": "21",
+    "name": "Mediterranean Wrap",
+    "price": 115,
+    "source": "Inspired by Zomato",
+    "rating": 4.2,
+    "category": "Wraps",
+    "description": "Hummus, vegetables, and falafel wrap",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "22",
+    "name": "Brown Rice Pulao",
+    "price": 105,
+    "source": "Inspired by Swiggy",
+    "rating": 4.1,
+    "category": "Indian",
+    "description": "Brown rice with mixed vegetables",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "23",
+    "name": "Cottage Cheese Bowl",
+    "price": 130,
+    "source": "Inspired by Zomato",
+    "rating": 4.4,
+    "category": "Bowls",
+    "description": "Cottage cheese with fruits and nuts",
+    "tags": ["vegetarian", "protein"]
+  },
+  {
+    "id": "24",
+    "name": "Masala Oats",
+    "price": 60,
+    "source": "Inspired by Swiggy",
+    "rating": 4.0,
+    "category": "Breakfast",
+    "description": "Spiced oatmeal with vegetables",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "25",
+    "name": "Grilled Vegetable Skewers",
+    "price": 125,
+    "source": "Inspired by Zomato",
+    "rating": 4.3,
+    "category": "Grill",
+    "description": "Mixed vegetables on skewers",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "26",
+    "name": "Fresh Coconut Water",
+    "price": 40,
+    "source": "Inspired by Swiggy",
+    "rating": 4.5,
+    "category": "Beverages",
+    "description": "Natural coconut water",
+    "tags": ["vegan", "healthy", "detox"]
+  },
+  {
+    "id": "27",
+    "name": "Beetroot Carrot Juice",
+    "price": 45,
+    "source": "Inspired by Zomato",
+    "rating": 4.2,
+    "category": "Beverages",
+    "description": "Fresh vegetable juice blend",
+    "tags": ["vegan", "healthy", "detox"]
+  },
+  {
+    "id": "28",
+    "name": "Multigrain Sandwich",
+    "price": 80,
+    "source": "Inspired by Swiggy",
+    "rating": 4.1,
+    "category": "Sandwiches",
+    "description": "Multigrain bread with vegetables",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "29",
+    "name": "Pumpkin Soup",
+    "price": 75,
+    "source": "Inspired by Zomato",
+    "rating": 4.4,
+    "category": "Appetizers",
+    "description": "Creamy pumpkin soup",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "30",
+    "name": "Chickpea Salad",
+    "price": 70,
+    "source": "Inspired by Swiggy",
+    "rating": 4.3,
+    "category": "Salads",
+    "description": "Chickpeas with vegetables and dressing",
+    "tags": ["vegan", "protein", "healthy"]
+  },
+  {
+    "id": "31",
+    "name": "Stir Fried Vegetables",
+    "price": 90,
+    "source": "Inspired by Zomato",
+    "rating": 4.0,
+    "category": "Asian",
+    "description": "Mixed vegetables in garlic sauce",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "32",
+    "name": "Detox Juice",
+    "price": 55,
+    "source": "Inspired by Swiggy",
+    "rating": 4.6,
+    "category": "Beverages",
+    "description": "Celery, cucumber, and lemon juice",
+    "tags": ["vegan", "healthy", "detox"]
+  },
+  {
+    "id": "33",
+    "name": "Fruit and Nut Yogurt",
+    "price": 85,
+    "source": "Inspired by Zomato",
+    "rating": 4.4,
+    "category": "Breakfast",
+    "description": "Greek yogurt with fruits and nuts",
+    "tags": ["vegetarian", "protein"]
+  },
+  {
+    "id": "34",
+    "name": "Veggie Wrap",
+    "price": 95,
+    "source": "Inspired by Swiggy",
+    "rating": 4.2,
+    "category": "Wraps",
+    "description": "Grilled vegetables in whole wheat wrap",
+    "tags": ["vegan", "healthy"]
+  },
+  {
+    "id": "35",
+    "name": "Lentil Soup",
+    "price": 60,
+    "source": "Inspired by Zomato",
+    "rating": 4.1,
+    "category": "Appetizers",
+    "description": "Hearty lentil soup with herbs",
+    "tags": ["vegan", "protein", "healthy"]
+  }
+]
